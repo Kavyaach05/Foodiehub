@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order - FoodieHub</title>
+  <style>
+    body { font-family: "Poppins", sans-serif; margin:0; background:#f8f9fa; color:#333; }
+    header { background:#28a745; color:#fff; padding:15px 30px; display:flex; justify-content:space-between; align-items:center; }
+    header a { text-decoration:none; color:#fff; background:#218838; padding:8px 12px; border-radius:6px; }
+    .order-container { max-width:800px; margin:30px auto; padding:0 15px; }
+    .profile-box { background:#fff; padding:15px; margin-bottom:20px; border-radius:8px; box-shadow:0 4px 6px rgba(0,0,0,0.1); }
+    .profile-box p { margin:5px 0; font-size:16px; }
+    table { width:100%; border-collapse:collapse; margin-bottom:20px; }
+    th, td { border:1px solid #ddd; padding:12px; text-align:center; }
+    th { background:#28a745; color:white; }
+    .empty-msg { text-align:center; font-size:18px; margin-top:50px; }
+    .total { text-align:right; font-size:18px; font-weight:bold; margin-top:10px; }
+    .success { text-align:center; font-size:18px; color:green; font-weight:bold; margin-top:20px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>FoodieHub - Order Summary</h1>
+    <a href="home.html">← Back to Menu</a>
+  </header>
+
+  <div class="order-container">
+    <!-- Profile Details -->
+    <div class="profile-box">
+      <h3>Your Profile</h3>
+      <p><strong>Email:</strong> <span id="userEmail"></span></p>
+    </div>
+
+    <!-- Ordered Items -->
+    <table id="orderTable">
+      <thead>
+        <tr>
+          <th>Item Name</th>
+          <th>Plate</th>
+          <th>Price (₹)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="empty-msg" id="emptyMsg">No items ordered.</p>
+    <p class="total" id="totalPrice"></p>
+
+    <!-- Success Message -->
+    <p class="success" id="successMsg"></p>
+  </div>
+
+  <script>
+    // Price list
+    const priceList = {
+     // Veg
+  "Paneer Butter Masala": { "Full": 250, "Half": 150 },
+  "Veg Biryani": { "Full": 200, "Half": 120 },
+  "Chole Bhature": { "Full": 180, "Half": 100 },
+  "Aloo Paratha": { "Full": 120, "Half": 70 },
+  "Palak Paneer": { "Full": 220, "Half": 130 },
+  "Dal Tadka": { "Full": 150, "Half": 90 },
+
+  // Non-Veg
+  "Butter Chicken": { "Full": 140, "Half": 90 },
+  "Mutton Biriyani": { "Full": 220, "Half": 160 },
+  "Fish Fry": { "Full": 120, "Half": 70 },
+  "Egg Curry": { "Full": 170, "Half": 95 },
+  "Chicken Tandoori": { "Full": 140, "Half": 80 },
+  "Mutton Rogan Josh": { "Full": 130, "Half": 75 },
+  "Fish Curry": { "Full": 110, "Half": 60 },
+  "Chicken Kabab": { "Full": 150, "Half": 85 },
+
+  // Juices
+  "Orange Juice": { "Large": 100, "Small": 60 },
+  "Apple Juice": { "Large": 120, "Small": 70 },
+  "Watermelon Juice": { "Large": 90, "Small": 50 },
+  "Pineapple Juice": { "Large": 100, "Small": 60 },
+  "Mango Juice": { "Large": 120, "Small": 70 },
+
+  // Snacks
+"French Fries": { "Small": 70, "Large": 120 },
+"Samosa": { "1 Pc": 30, "2 Pcs": 50 },
+"Spring Rolls": { "4 Pcs": 70, "8 Pcs": 120 },
+"Pizza": { "4 Pcs": 30, "8 Pcs": 80 },
+"Burger": { "1 burger": 50, "2 burger": 100 },
+
+
+  // Cakes
+  "Chocolate Cake": { "1/2 Kg": 500, "1 Kg": 900 },
+  "Black Forest": { "1/2 Kg": 550, "1 Kg": 1000 },
+  "Red Velvet": { "1/2 Kg": 600, "1 Kg": 1100 },
+  "Butterscotch Cake": { "1/2 Kg": 550, "1 Kg": 1000 },
+    };
+
+    // Load email
+    const userEmail = localStorage.getItem("email") || "guest@gmail.com";
+    document.getElementById("userEmail").textContent = userEmail;
+
+    // Load cart and display
+    function loadOrder() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const tbody = document.querySelector("#orderTable tbody");
+      const emptyMsg = document.getElementById("emptyMsg");
+      const totalPriceEl = document.getElementById("totalPrice");
+      const successMsg = document.getElementById("successMsg");
+      tbody.innerHTML = "";
+
+      if (cart.length === 0) {
+        emptyMsg.style.display = "block";
+        totalPriceEl.textContent = "";
+        successMsg.textContent = "";
+        return;
+      } else {
+        emptyMsg.style.display = "none";
+      }
+
+      let total = 0;
+      cart.forEach(item => {
+        const price = (priceList[item.name] && priceList[item.name][item.plate]) || 0;
+        total += price;
+        item.price = price; // Include price for backend
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.plate}</td>
+          <td>₹${price}</td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      totalPriceEl.textContent = "Total: ₹" + total;
+      successMsg.textContent = "✅ Successfully ordered!";
+
+      // ✅ Send order to backend
+      fetch("order.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: "email=" + encodeURIComponent(userEmail) +
+                "&cart=" + encodeURIComponent(JSON.stringify(cart))
+      })
+      .then(response => response.json())
+      .then(data => {
+          console.log(data); // Optional: check backend response
+      })
+      .catch(error => console.error("Error:", error));
+
+      // Clear cart after sending to backend
+      localStorage.removeItem("cart");
+    }
+
+    window.onload = loadOrder;
+  </script>
+
+</body>
+</html>

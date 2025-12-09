@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snacks Menu - FoodieHub</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836") no-repeat center center/cover;
+  min-height: 100vh;
+  color: #333;
+}
+header {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+}
+header h1 { font-size: 26px; }
+header a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 16px;
+  background: #ff6b6b;
+  padding: 8px 15px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+header a:hover { background: #ff3b3b; }
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+.menu-item {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+.menu-item:hover { transform: translateY(-5px); }
+.menu-item img { max-width: 100%; border-radius: 10px; margin-bottom: 15px; }
+.menu-item h3 { margin: 10px 0; }
+.plate-select { width: 100%; padding: 8px; border-radius: 6px; margin-bottom: 15px; }
+.add-btn {
+  background: #ff6b6b; color: white; border: none;
+  padding: 10px 20px; border-radius: 8px; cursor: pointer;
+}
+.add-btn:hover { background: #ff3b3b; }
+footer { text-align: center; background: rgba(0,0,0,0.8); color: white; padding: 15px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FoodieHub - Snacks Menu</h1>
+  <div>
+    <a href="veg.html">Veg</a>
+    <a href="nonveg.html">Non-Veg</a>
+    <a href="juice.html">Juice</a>
+    <a href="cakes.html">Cakes</a>
+  </div>
+  <a href="cart.html" class="cart">🛒 View Cart</a>
+</header>
+
+<section class="menu">
+  <!-- French Fries -->
+  <div class="menu-item">
+    <img src="images/French Fries.jfif" alt="French Fries">
+    <h3>French Fries</h3>
+    <p>Crispy golden potato fries.</p>
+    <select class="plate-select" id="plate1">
+      <option value="Small" data-price="70">Small - ₹70</option>
+      <option value="Large" data-price="120">Large - ₹120</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('French Fries', 'plate1')">Add to Cart</button>
+  </div>
+
+  <!-- Samosa -->
+  <div class="menu-item">
+    <img src="images/Samosa.jfif" alt="Samosa">
+    <h3>Samosa</h3>
+    <p>Spiced potato stuffed pastry.</p>
+    <select class="plate-select" id="plate2">
+      <option value="1 Pc" data-price="30">1 Pc - ₹30</option>
+      <option value="2 Pcs" data-price="50">2 Pcs - ₹50</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Samosa', 'plate2')">Add to Cart</button>
+  </div>
+
+  <!-- Spring Rolls -->
+  <div class="menu-item">
+    <img src="images/Spring Roll.jfif" alt="Spring Rolls">
+    <h3>Spring Rolls</h3>
+    <p>Crispy rolls filled with veggies.</p>
+    <select class="plate-select" id="plate3">
+      <option value="4 Pcs" data-price="70">4 Pcs - ₹70</option>
+      <option value="8 Pcs" data-price="120">8 Pcs - ₹120</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Spring Rolls', 'plate3')">Add to Cart</button>
+  </div>
+
+  <!-- Pizza -->
+  <div class="menu-item">
+    <img src="images/pizza.jfif" alt="Pizza">
+    <h3>Pizza</h3>
+    <p>Delicious cheesy pizza.</p>
+    <select class="plate-select" id="plate4">
+      <option value="4 Pcs" data-price="30">4 Pcs - ₹30</option>
+      <option value="8 Pcs" data-price="80">8 Pcs - ₹80</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Pizza', 'plate4')">Add to Cart</button>
+  </div>
+
+  <!-- Burger -->
+  <div class="menu-item">
+    <img src="images/burger.jfif" alt="Burger">
+    <h3>Burger</h3>
+    <p>Juicy and tasty burger.</p>
+    <select class="plate-select" id="plate5">
+      <option value="1 burger" data-price="50">1 Burger - ₹50</option>
+      <option value="2 burger" data-price="100">2 Burgers - ₹100</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Burger', 'plate5')">Add to Cart</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 FoodieHub | Follow us on Instagram: 
+     <a href="https://instagram.com/foodiehub" style="color:#ff6b6b;">@foodiehub</a></p>
+</footer>
+
+<script>
+function addToCart(itemName, plateSelectId) {
+  const selectElem = document.getElementById(plateSelectId);
+  const plate = selectElem.value;
+  const price = Number(selectElem.selectedOptions[0].dataset.price);
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({ name: itemName, plate: plate, price: price });
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  // Optional: send to backend
+  fetch("add_to_cart.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: "item=" + encodeURIComponent(itemName) + 
+          "&plate=" + encodeURIComponent(plate) + 
+          "&price=" + encodeURIComponent(price)
+  });
+
+  alert(`${itemName} (${plate}) added to cart at ₹${price}!`);
+}
+</script>
+</body>
+</html>

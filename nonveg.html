@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Non-Veg Menu - FoodieHub</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: url("https://images.unsplash.com/photo-1546069901-eacef0df6022") no-repeat center center/cover;
+  min-height: 100vh;
+  color: #333;
+}
+header {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+}
+header h1 {
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+header a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 16px;
+  background: #ff6b6b;
+  padding: 8px 15px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+header a:hover { background: #ff3b3b; }
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+.menu-item {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.menu-item:hover { transform: translateY(-5px); }
+.menu-item img {
+  max-width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.menu-item h3 { margin: 10px 0; font-size: 20px; color: #222; }
+.menu-item p { font-size: 14px; color: #555; margin-bottom: 15px; }
+.plate-select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+.add-btn {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+.add-btn:hover { background: #ff3b3b; }
+footer {
+  text-align: center;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 15px;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>FoodieHub - Non‑Veg Menu</h1>
+  
+    <div>
+      <a href="veg.html">Veg</a>
+      <a href="juice.html">Juice</a>
+      <a href="snacks.html">Snacks</a>
+      <a href="cakes.html">Cakes</a>
+    </div>
+    <a href="cart.html" class="cart">🛒 View Cart</a>
+  
+</header>
+
+
+<section class="menu">
+ 
+
+  <!-- Menu Item 2 -->
+  <div class="menu-item">
+    <img src="images/mutton-biryani.jfif" alt="Mutton Biryani" />
+    <h3>Mutton Biryani</h3>
+    <p>Flavorful rice with tender mutton and spices.</p>
+    <select class="plate-select" id="plate2">
+      <option value="Full" data-price="160">Full Plate - ₹160</option>
+      <option value="Half" data-price="90">Half Plate - ₹90</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Mutton Biryani', 'plate2')">Add to Cart</button>
+  </div>
+
+  <!-- Menu Item 3 -->
+  <div class="menu-item">
+    <img src="images/butter-chicken.jfif" alt="Butter Chicken" />
+    <h3>Butter Chicken</h3>
+    <p>Juicy chicken cooked in buttery tomato gravy.</p>
+    <select class="plate-select" id="plate3">
+      <option value="Full" data-price="140">Full Plate - ₹140</option>
+      <option value="Half" data-price="80">Half Plate - ₹80</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Butter Chicken', 'plate3')">Add to Cart</button>
+  </div>
+
+  <!-- Menu Item 4 -->
+  <div class="menu-item">
+    <img src="images/fish-fry.jfif" alt="Fish Fry" />
+    <h3>Fish Fry</h3>
+    <p>Golden crispy fried fish with spices.</p>
+    <select class="plate-select" id="plate4">
+      <option value="Full" data-price="120">Full Plate - ₹120</option>
+      <option value="Half" data-price="70">Half Plate - ₹70</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Fish Fry', 'plate4')">Add to Cart</button>
+  </div>
+
+  <!-- Menu Item 5 -->
+  <div class="menu-item">
+    <img src="images/egg-curry.jfif" alt="Egg Curry" />
+    <h3>Egg Curry</h3>
+    <p>Boiled eggs cooked in spicy curry base.</p>
+    <select class="plate-select" id="plate5">
+      <option value="Full" data-price="170">Full Plate - ₹170</option>
+      <option value="Half" data-price="95">Half Plate - ₹95</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Egg Curry', 'plate5')">Add to Cart</button>
+  </div>
+
+  <!-- Menu Item 6 -->
+  <div class="menu-item">
+    <img src="images/chicken-tandoori.jfif" alt="Chicken Tandoori" />
+    <h3>Chicken Tandoori</h3>
+    <p>Charcoal-grilled chicken marinated with spices.</p>
+    <select class="plate-select" id="plate6">
+      <option value="Full" data-price="140">Full Plate - ₹140</option>
+      <option value="Half" data-price="80">Half Plate - ₹80</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Chicken Tandoori', 'plate6')">Add to Cart</button>
+  </div>
+
+  <!-- Menu Item 7 -->
+  <div class="menu-item">
+    <img src="images/mutton-rogan-josh.jfif" alt="Mutton Rogan Josh" />
+    <h3>Mutton Rogan Josh</h3>
+    <p>Traditional Kashmiri-style mutton curry.</p>
+    <select class="plate-select" id="plate7">
+      <option value="Full" data-price="130">Full Plate - ₹130</option>
+      <option value="Half" data-price="75">Half Plate - ₹75</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Mutton Rogan Josh', 'plate7')">Add to Cart</button>
+  </div>
+
+  <!-- Menu Item 8 -->
+  <div class="menu-item">
+    <img src="images/fish-curry.jfif" alt="Fish Curry" />
+    <h3>Fish Curry</h3>
+    <p>Coastal-style fish curry with coconut gravy.</p>
+    <select class="plate-select" id="plate8">
+      <option value="Full" data-price="110">Full Plate - ₹110</option>
+      <option value="Half" data-price="60">Half Plate - ₹60</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Fish Curry', 'plate8')">Add to Cart</button>
+  </div>
+
+  <!-- Menu Item 9 -->
+  <div class="menu-item">
+    <img src="images/chicken-kebab.jfif" alt="Chicken Kebab" />
+    <h3>Chicken Kebab</h3>
+    <p>Grilled chicken kebabs served with mint chutney.</p>
+    <select class="plate-select" id="plate9">
+      <option value="Full" data-price="150">Full Plate - ₹150</option>
+      <option value="Half" data-price="85">Half Plate - ₹85</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Chicken Kebab', 'plate9')">Add to Cart</button>
+  </div>
+</section>
+
+<footer>
+<p>© 2025 FoodieHub | Follow us on Instagram: <a href="https://instagram.com/foodiehub" target="_blank" style="color:#ff6b6b;">@foodiehub</a></p>
+</footer>
+
+<script>
+function addToCart(itemName, plateSelectId) {
+  const selectElem = document.getElementById(plateSelectId);
+  const plateType = selectElem.value;
+  const selectedOption = selectElem.options[selectElem.selectedIndex];
+  const price = selectedOption.getAttribute("data-price");
+
+  // Save to localStorage
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({ name: itemName, plate: plateType, price: Number(price) });
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  // Save to database via PHP
+  fetch("add_to_cart.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body:
+      "item=" + encodeURIComponent(itemName) +
+      "&plate=" + encodeURIComponent(plateType) +
+      "&price=" + encodeURIComponent(price)
+  })
+  .then(res => res.text())
+  .then(data => {
+    alert(itemName + " (" + plateType + ") added to cart at ₹" + price + "!");
+    console.log(data);
+  })
+  .catch(err => console.error(err));
+}
+</script>
+</body>
+</html>

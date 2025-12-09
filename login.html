@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+<head>
+  <title>FoodieHub - Login/Register</title>
+  <style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .box {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+  }
+
+  h2 {
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #ff6b6b;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  button:hover {
+    background: #ff4b4b;
+  }
+
+  .toggle {
+    color: #007bff;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 15px;
+    display: inline-block;
+    transition: color 0.3s;
+  }
+
+  .toggle:hover {
+    color: #0056b3;
+    text-decoration: underline;
+  }
+
+  .error {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 400px) {
+    .box {
+      padding: 20px 15px;
+    }
+
+    input, button {
+      font-size: 13px;
+    }
+  }
+</style>
+
+</head>
+<body>
+<div class="box">
+  <h2 id="formTitle">Login</h2>
+  
+  <!-- Error message container -->
+  <p id="errorMsg" class="error" style="display:none;"></p>
+
+  <form id="loginForm" method="POST" action="login.php">
+    <input type="email" name="email" placeholder="Email" required><br>
+    <input type="password" name="password" placeholder="Password" required><br>
+    <button type="submit">Login</button>
+  </form>
+
+  <form id="registerForm" method="POST" action="register.php" style="display:none;">
+    <input type="email" name="email" placeholder="Email" required><br>
+    <input type="password" name="password" placeholder="Password" required><br>
+    <input type="text" name="name" placeholder="Name" required><br>
+    <input type="text" name="number" placeholder="Phone Number" required><br>
+    <input type="text" name="address" placeholder="Address" required><br>
+    <button type="submit">Register</button>
+  </form>
+
+  <p class="toggle" onclick="toggleForm()">Dont have an account? Register</p>
+</div>
+
+<script>
+function toggleForm() {
+  let loginForm=document.getElementById("loginForm");
+  let registerForm=document.getElementById("registerForm");
+  let formTitle=document.getElementById("formTitle");
+  let toggle=document.querySelector(".toggle");
+
+  if(loginForm.style.display==="none"){
+    loginForm.style.display="block";
+    registerForm.style.display="none";
+    formTitle.innerText="Login";
+    toggle.innerText="Dont have an account? Register";
+  } else {
+    loginForm.style.display="none";
+    registerForm.style.display="block";
+    formTitle.innerText="Register";
+    toggle.innerText="Already have an account? Login";
+  }
+}
+
+// Show error message if ?error=1 in URL
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("error") === "1") {
+  let errorMsg=document.getElementById("errorMsg");
+  errorMsg.innerText="Invalid Email or Password!";
+  errorMsg.style.display="block";
+}
+</script>
+</body>
+</html>

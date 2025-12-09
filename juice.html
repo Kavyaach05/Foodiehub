@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Juice Menu - FoodieHub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: url("https://images.unsplash.com/photo-1546069901-eacef0df6022") no-repeat center center/cover;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #ff6b6b, #ff3b3b);
+      padding: 18px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+    header h1 {
+      font-size: 26px;
+      letter-spacing: 1px;
+      margin: 0;
+    }
+    header nav {
+      display: flex;
+      gap: 18px;
+    }
+    header nav a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: 0.3s ease;
+    }
+    header nav a:hover {
+      background: #fff;
+      color: #ff3b3b;
+    }
+    header nav .cart {
+      background: rgba(255, 255, 255, 0.2);
+      font-weight: bold;
+    }
+    header nav .cart:hover {
+      background: #fff;
+      color: #000;
+    }
+
+    /* Menu Grid */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 50px;
+    }
+
+    /* Menu Items */
+    .menu-item {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .menu-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.25);
+    }
+    .menu-item img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+    .menu-item:hover img {
+      transform: scale(1.05);
+    }
+    .menu-item h3 {
+      margin: 10px 0;
+      font-size: 20px;
+      color: #ff3b3b;
+    }
+    .menu-item p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    /* Dropdown */
+    .plate-select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.3s ease;
+    }
+    .plate-select:focus {
+      border: 1px solid #ff6b6b;
+    }
+
+    /* Button */
+    .add-btn {
+      background: linear-gradient(90deg, #ff6b6b, #ff3b3b);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.3s ease;
+      width: 100%;
+    }
+    .add-btn:hover {
+      background: #e63946;
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      background: #222;
+      color: white;
+      padding: 18px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+    footer a {
+      color: #ff6b6b;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>FoodieHub</h1>
+    <nav>
+      <a href="veg.html">Veg</a>
+      <a href="nonveg.html">Non-Veg</a>
+      <a href="snacks.html">Snacks</a>
+      <a href="cakes.html">Cakes</a>
+      <a href="cart.html" class="cart">🛒 Cart</a>
+    </nav>
+  </header>
+
+  <!-- Menu Section -->
+  <section class="menu">
+    <!-- Menu Item 1 -->
+    <div class="menu-item">
+      <img src="images/Orange Juice.jfif" alt="Orange Juice">
+      <h3>Orange Juice</h3>
+      <p>Freshly squeezed orange juice.</p>
+      <select class="plate-select" id="plate1">
+        <option value="Small" data-price="60">Small - ₹60</option>
+        <option value="Large" data-price="100">Large - ₹100</option>
+      </select>
+      <button class="add-btn" onclick="addToCart('Orange Juice', 'plate1')">Add to Cart</button>
+    </div>
+
+    <!-- Menu Item 2 -->
+    <div class="menu-item">
+      <img src="images/Mango Juice.jfif" alt="Mango Juice">
+      <h3>Mango Juice</h3>
+      <p>Sweet & refreshing seasonal mango juice.</p>
+      <select class="plate-select" id="plate2">
+        <option value="Small" data-price="70">Small - ₹70</option>
+        <option value="Large" data-price="120">Large - ₹120</option>
+      </select>
+      <button class="add-btn" onclick="addToCart('Mango Juice', 'plate2')">Add to Cart</button>
+    </div>
+
+    <!-- Menu Item 3 -->
+    <div class="menu-item">
+      <img src="images/Watermelon Juice.jfif" alt="Watermelon Juice">
+      <h3>Watermelon Juice</h3>
+      <p>Chilled watermelon delight for summer.</p>
+      <select class="plate-select" id="plate3">
+        <option value="Small" data-price="50">Small - ₹50</option>
+        <option value="Large" data-price="90">Large - ₹90</option>
+      </select>
+      <button class="add-btn" onclick="addToCart('Watermelon Juice', 'plate3')">Add to Cart</button>
+    </div>
+
+    <!-- Menu Item 4 -->
+    <div class="menu-item">
+      <img src="images/Apple Juice.jfif" alt="Apple Juice">
+      <h3>Apple Juice</h3>
+      <p>100% pure apple juice with no sugar.</p>
+      <select class="plate-select" id="plate4">
+        <option value="Small" data-price="65">Small - ₹65</option>
+        <option value="Large" data-price="110">Large - ₹110</option>
+      </select>
+      <button class="add-btn" onclick="addToCart('Apple Juice', 'plate4')">Add to Cart</button>
+    </div>
+
+    <!-- Menu Item 5 -->
+    <div class="menu-item">
+      <img src="images/Pineapple Juice.jfif" alt="Pineapple Juice">
+      <h3>Pineapple Juice</h3>
+      <p>Tropical and refreshing pineapple juice.</p>
+      <select class="plate-select" id="plate5">
+        <option value="Small" data-price="60">Small - ₹60</option>
+        <option value="Large" data-price="100">Large - ₹100</option>
+      </select>
+      <button class="add-btn" onclick="addToCart('Pineapple Juice', 'plate5')">Add to Cart</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 FoodieHub | Follow us on Instagram: 
+      <a href="https://instagram.com/foodiehub" target="_blank">@foodiehub</a>
+    </p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    function addToCart(itemName, plateSelectId) {
+      const selectElem = document.getElementById(plateSelectId);
+      const plateType = selectElem.value;
+      const selectedOption = selectElem.options[selectElem.selectedIndex];
+      const price = selectedOption.getAttribute("data-price");
+
+      // Save to localStorage
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name: itemName, plate: plateType, price: Number(price) });
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      // Save to database via PHP
+      fetch("add_to_cart.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body:
+          "item=" + encodeURIComponent(itemName) +
+          "&plate=" + encodeURIComponent(plateType) +
+          "&price=" + encodeURIComponent(price)
+      })
+      .then(res => res.text())
+      .then(data => {
+        alert(itemName + " (" + plateType + ") added to cart at ₹" + price + "!");
+        console.log(data);
+      })
+      .catch(err => console.error(err));
+    }
+  </script>
+</body>
+</html>

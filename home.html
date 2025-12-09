@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FoodieHub - Home</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fdfdfd;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(90deg, #ff6b6b, #ff4757);
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      z-index: 1000;
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header .logo img {
+      height: 50px;
+    }
+
+    header .logo h2 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 500;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffeaa7;
+    }
+
+    .profile {
+      cursor: pointer;
+      font-size: 28px;
+      background: white;
+      color: #ff4757;
+      padding: 8px 12px;
+      border-radius: 50%;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .profile:hover {
+      background: #ffeaa7;
+      color: #2d3436;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      text-align: center;
+      padding: 120px 20px 90px;
+      background: url("https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1600&q=80") no-repeat center center/cover;
+      color: white;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 650px;
+      margin: 0 auto;
+      line-height: 1.6;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.6);
+    }
+
+    /* PROFILE CARD - even smaller size */
+    .card {
+      position: absolute;
+      top: 80px;
+      right: 30px;
+      background: #fff; /* fully opaque white */
+      padding: 12px 15px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      width: 220px; /* smaller width */
+      display: none;
+      animation: slideDown 0.3s ease-in-out;
+      font-family: "Poppins", sans-serif;
+      opacity: 1;
+      z-index: 1001;
+    }
+
+    @keyframes slideDown {
+      from {opacity: 0; transform: translateY(-15px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #ff4757;
+      text-align: center;
+      font-size: 18px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .card label {
+      display: block;
+      margin-top: 8px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2d3436;
+    }
+
+    .card input {
+      width: 90%;
+      padding: 7px 9px;
+      margin-top: 4px;
+      border: 1.5px solid #ddd;
+      border-radius: 6px;
+      outline: none;
+      font-size: 13px;
+      transition: border-color 0.3s ease;
+    }
+
+    .card input:focus {
+      border-color: #ff4757;
+      box-shadow: 0 0 5px rgba(255, 71, 87, 0.5);
+    }
+
+    .card button {
+      background: linear-gradient(90deg, #ff6b6b, #ff4757);
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 15px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: 700;
+      font-size: 13px;
+      transition: background-color 0.3s ease;
+    }
+
+    .card button:hover {
+      background-color: #d63031;
+    }
+
+    .logout-btn {
+      background-color: #2d3436 !important;
+      margin-top: 8px !important;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      background: linear-gradient(90deg, #2d3436, #000000);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 60px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    footer h3 {
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    footer a {
+      color: #ff6b6b;
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 18px;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #ffeaa7;
+    }
+
+    footer p {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #dfe6e9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="FoodieHub Logo" />
+      <h2>FoodieHub</h2>
+    </div>
+    <nav>
+      <a href="veg.html">🥦 Veg</a>
+      <a href="nonveg.html">🍗 Non-Veg</a>
+      <a href="juice.html">🥤 Juice</a>
+      <a href="snacks.html">🍟 Snacks</a>
+      <a href="cakes.html">🎂 Cakes</a>
+    </nav>
+    <div class="profile" onclick="toggleProfile()">👤</div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Welcome to FoodieHub 🍴</h1>
+      <p>
+        Delicious food delivered to your doorstep — Fresh, Fast & Easy.<br />
+        Explore our variety of dishes, from healthy veg to mouthwatering non-veg,
+        tasty snacks, refreshing juices, and sweet cakes!
+      </p>
+    </div>
+  </div>
+
+  <!-- Profile Dropdown -->
+  <div id="profileCard" class="card">
+    <h3>👤 Your Profile</h3>
+    <form id="profileForm">
+      <label for="profName">Name:</label>
+      <input type="text" id="profName" required />
+
+      <label for="profEmail">Email:</label>
+      <input type="email" id="profEmail" required />
+
+      <label for="profPhone">Phone:</label>
+      <input type="text" id="profPhone" required />
+
+      <label for="profAddress">Address:</label>
+      <input type="text" id="profAddress" required />
+
+      <button type="submit">Save Changes</button>
+      <button type="button" class="logout-btn" onclick="logout()">Logout</button>
+    </form>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <h3>🌐 Connect with us</h3>
+    <a href="https://instagram.com/yourpage" target="_blank" rel="noopener noreferrer">📷 Instagram</a>
+    <a href="mailto:foodiehub@example.com">✉️ Email</a>
+    <p>© 2025 FoodieHub. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleProfile() {
+      const card = document.getElementById("profileCard");
+      card.style.display = card.style.display === "block" ? "none" : "block";
+    }
+
+    window.onload = function () {
+      document.getElementById("profName").value = localStorage.getItem("name") || "";
+      document.getElementById("profEmail").value = localStorage.getItem("email") || "";
+      document.getElementById("profPhone").value = localStorage.getItem("number") || "";
+      document.getElementById("profAddress").value = localStorage.getItem("address") || "";
+    };
+
+    document.getElementById("profileForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      localStorage.setItem("name", document.getElementById("profName").value);
+      localStorage.setItem("email", document.getElementById("profEmail").value);
+      localStorage.setItem("number", document.getElementById("profPhone").value);
+      localStorage.setItem("address", document.getElementById("profAddress").value);
+      alert("✅ Profile updated successfully!");
+      toggleProfile();
+    });
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cakes Menu - FoodieHub</title>
+<style>
+body { margin: 0; font-family: "Poppins", sans-serif; background: #f8f9fa; color: #333; }
+header { background: #ff6b6b; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+header h1 { font-size: 24px; margin: 0; }
+header a { color: #fff; text-decoration: none; font-size: 16px; background: #333; padding: 8px 15px; border-radius: 6px; margin-left: 10px;}
+header a:hover { background: #000; }
+.menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 30px; }
+.menu-item { background: #fff; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); transition: transform 0.2s; }
+.menu-item:hover { transform: translateY(-5px); }
+.menu-item img { max-width: 100%; border-radius: 10px; margin-bottom: 15px; height: 180px; object-fit: cover; }
+.menu-item h3 { margin: 10px 0; }
+.menu-item p { margin: 5px 0; font-size: 14px; }
+.menu-item .price { font-weight: bold; color: #ff6b6b; margin-bottom: 10px; }
+select { margin-top: 8px; padding: 6px; border-radius: 6px; border: 1px solid #ccc; width: 100%; }
+.add-btn { background: #ff6b6b; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%; font-size: 15px; }
+.add-btn:hover { background: #ff3b3b; }
+footer { text-align: center; background: #333; color: white; padding: 15px; margin-top: 30px; }
+footer a { color: #ff6b6b; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>FoodieHub - Cakes Menu</h1>
+  <div>
+    <a href="veg.html">Veg</a>
+    <a href="nonveg.html">Non Veg</a>
+    <a href="juice.html">Juice</a>
+    <a href="snacks.html">Snacks</a>
+  </div>
+  <a href="cart.html" class="cart">🛒 View Cart</a>
+</header>
+
+<section class="menu">
+  <!-- Chocolate Cake -->
+  <div class="menu-item">
+    <img src="images/Chocolate Cake.jfif" alt="Chocolate Cake">
+    <h3>Chocolate Cake</h3>
+    <p>Rich chocolate layered cake.</p>
+    <p class="price">₹500 / 1/2 Kg | ₹900 / 1 Kg</p>
+    <select id="cake1">
+      <option value="1/2 Kg" data-price="500">1/2 Kg - ₹500</option>
+      <option value="1 Kg" data-price="900">1 Kg - ₹900</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Chocolate Cake', 'cake1')">Add to Cart</button>
+  </div>
+
+  <!-- Black Forest -->
+  <div class="menu-item">
+    <img src="images/Black Forest.jfif" alt="Black Forest">
+    <h3>Black Forest</h3>
+    <p>Classic cake with cherries & cream.</p>
+    <p class="price">₹550 / 1/2 Kg | ₹1000 / 1 Kg</p>
+    <select id="cake2">
+      <option value="1/2 Kg" data-price="550">1/2 Kg - ₹550</option>
+      <option value="1 Kg" data-price="1000">1 Kg - ₹1000</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Black Forest', 'cake2')">Add to Cart</button>
+  </div>
+
+  <!-- Red Velvet -->
+  <div class="menu-item">
+    <img src="images/Red Velvet.jfif" alt="Red Velvet">
+    <h3>Red Velvet</h3>
+    <p>Moist red velvet with cream cheese.</p>
+    <p class="price">₹600 / 1/2 Kg | ₹1100 / 1 Kg</p>
+    <select id="cake3">
+      <option value="1/2 Kg" data-price="600">1/2 Kg - ₹600</option>
+      <option value="1 Kg" data-price="1100">1 Kg - ₹1100</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Red Velvet', 'cake3')">Add to Cart</button>
+  </div>
+
+  <!-- Butterscotch Cake -->
+  <div class="menu-item">
+    <img src="images/Butterscotch Cake.jfif" alt="Butterscotch Cake">
+    <h3>Butterscotch Cake</h3>
+    <p>Crunchy caramel butterscotch cake.</p>
+    <p class="price">₹550 / 1/2 Kg | ₹1000 / 1 Kg</p>
+    <select id="cake4">
+      <option value="1/2 Kg" data-price="550">1/2 Kg - ₹550</option>
+      <option value="1 Kg" data-price="1000">1 Kg - ₹1000</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Butterscotch Cake', 'cake4')">Add to Cart</button>
+  </div>
+
+  <!-- Vanilla Cake -->
+  <div class="menu-item">
+    <img src="images/Vanilla Cake.jfif" alt="Vanilla Cake">
+    <h3>Vanilla Cake</h3>
+    <p>Classic vanilla cream delight.</p>
+    <p class="price">₹500 / 1/2 Kg | ₹950 / 1 Kg</p>
+    <select id="cake5">
+      <option value="1/2 Kg" data-price="500">1/2 Kg - ₹500</option>
+      <option value="1 Kg" data-price="950">1 Kg - ₹950</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Vanilla Cake', 'cake5')">Add to Cart</button>
+  </div>
+
+  <!-- Fruit Cake -->
+  <div class="menu-item">
+    <img src="images/Fruit Cake.jfif" alt="Fruit Cake">
+    <h3>Fruit Cake</h3>
+    <p>Loaded with seasonal fresh fruits.</p>
+    <p class="price">₹600 / 1/2 Kg | ₹1100 / 1 Kg</p>
+    <select id="cake6">
+      <option value="1/2 Kg" data-price="600">1/2 Kg - ₹600</option>
+      <option value="1 Kg" data-price="1100">1 Kg - ₹1100</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Fruit Cake', 'cake6')">Add to Cart</button>
+  </div>
+
+  <!-- Cheesecake (Extra) -->
+  <div class="menu-item">
+    <img src="images/Cheesecake.jfif" alt="Cheesecake">
+    <h3>Cheesecake</h3>
+    <p>Rich creamy cheesecake.</p>
+    <p class="price">₹650 / 1/2 Kg | ₹1200 / 1 Kg</p>
+    <select id="cake7">
+      <option value="1/2 Kg" data-price="650">1/2 Kg - ₹650</option>
+      <option value="1 Kg" data-price="1200">1 Kg - ₹1200</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Cheesecake', 'cake7')">Add to Cart</button>
+  </div>
+
+  <!-- Cupcakes (Extra) -->
+  <div class="menu-item">
+    <img src="images/Cupcakes.jfif" alt="Cupcakes">
+    <h3>Cupcakes</h3>
+    <p>Assorted flavored cupcakes.</p>
+    <p class="price">2 Pcs - ₹300 | 4 Pcs - ₹550</p>
+    <select id="cake8">
+      <option value="2 Pcs" data-price="300">2 Pcs - ₹300</option>
+      <option value="4 Pcs" data-price="550">4 Pcs - ₹550</option>
+    </select>
+    <button class="add-btn" onclick="addToCart('Cupcakes', 'cake8')">Add to Cart</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 FoodieHub | Follow us on Instagram: <a href="https://instagram.com/foodiehub">@foodiehub</a></p>
+</footer>
+
+<script>
+function addToCart(itemName, selectId) {
+  const selectElem = document.getElementById(selectId);
+  const plateType = selectElem.value;
+  const price = selectElem.selectedOptions[0].dataset.price;
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({ name: itemName, plate: plateType, price: Number(price) });
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  fetch("add_to_cart.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: "item=" + encodeURIComponent(itemName) +
+          "&plate=" + encodeURIComponent(plateType) +
+          "&price=" + encodeURIComponent(price)
+  })
+  .then(res => res.text())
+  .then(data => {
+    alert(itemName + " (" + plateType + ") ₹" + price + " added to cart!");
+  })
+  .catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>
